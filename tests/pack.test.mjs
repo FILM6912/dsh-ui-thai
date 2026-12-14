@@ -91,7 +91,10 @@ test('npm package, loader patch and client module share one public identity', ()
 test('manifest exposes native client, locales, icon and patch without install scripts', () => {
   const manifest = JSON.parse(fs.readFileSync(root + '/package.json', 'utf8'));
   assert.equal(manifest.name, 'dsh-ui-thai');
-  assert.equal(manifest.engines.dsh, '0.2.2-rc.3');
+  assert.equal(manifest.engines.dsh, '0.2.2-rc.3 || 0.3.0-rc.1');
+  for (const id of ['tools', 'credentials', 'host-webserver', 'llm']) {
+    assert.equal(manifest.peerDependencies[`@deepseek-ai/dsh-${id}`], manifest.engines.dsh);
+  }
   assert.deepEqual(manifest.dsh.client.inject, ['@deepseek-ai/dsh-client-locale', '@deepseek-ai/dsh-client-ui-slots', '@deepseek-ai/dsh-client-ui-settings']);
   assert.equal(manifest.exports['./client'], './bundle-client.js');
   assert.equal(manifest.dsh.client.immediately, true);

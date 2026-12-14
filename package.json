@@ -1,17 +1,17 @@
 {
   "name": "dsh-ui-thai",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "keywords": ["dsh-plugin", "deepseek-harness", "thai", "th", "i18n", "locale", "language-pack"],
   "type": "module",
-  "description": "Thai language pack with integrated voice input for DeepSeek Harness 0.2.2-rc.3",
+  "description": "Thai language pack with integrated voice input for DeepSeek Harness 0.3.0-rc.1 and 0.2.2-rc.3",
   "license": "MIT AND Apache-2.0",
   "repository": { "type": "git", "url": "git+https://github.com/FILM6912/dsh-ui-thai.git" },
   "homepage": "https://github.com/FILM6912/dsh-ui-thai#readme",
   "bugs": { "url": "https://github.com/FILM6912/dsh-ui-thai/issues" },
   "exports": { ".": "./index.js", "./client": "./bundle-client.js", "./locale/*.json": "./locale/*.json", "./icon": "./icon.svg", "./package.json": "./package.json" },
   "files": ["index.js", "voice-settings-adapter.js", "client.js", "bundle-client.js", "vendor/dsh-voice", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md", "CHANGELOG.md", "PUBLISHING.md", "PLUGIN-HUB.md", "LICENSE", "NOTICE", "licenses", "compat"],
-  "engines": { "dsh": "0.2.2-rc.3" },
+  "engines": { "dsh": "0.2.2-rc.3 || 0.3.0-rc.1" },
   "scripts": {
     "build": "node tools/build.mjs && node tools/build-voice.mjs",
     "vendor:voice": "node tools/vendor-voice.mjs",
@@ -20,12 +20,12 @@
     "prepublishOnly": "npm test && npm run check && node --check bundle-client.js && node --check index.js"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.3",
-    "@deepseek-ai/dsh-credentials": "0.2.2-rc.3",
-    "@deepseek-ai/dsh-host-webserver": "0.2.2-rc.3",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.3",
-    "@deepseek-ai/schemastery": "~3.19.0"
+    "@deepseek-ai/cordis": "~4.1.0 || ~4.2.0",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.3 || 0.3.0-rc.1",
+    "@deepseek-ai/dsh-credentials": "0.2.2-rc.3 || 0.3.0-rc.1",
+    "@deepseek-ai/dsh-host-webserver": "0.2.2-rc.3 || 0.3.0-rc.1",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.3 || 0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "~3.19.0 || ~3.20.0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": { "optional": true },
