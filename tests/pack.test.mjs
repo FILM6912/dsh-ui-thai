@@ -89,7 +89,7 @@ test('npm package, loader patch and client module share one public identity', ()
 test('manifest exposes native client, locales, icon and patch without install scripts', () => {
   const manifest = JSON.parse(fs.readFileSync(root + '/package.json', 'utf8'));
   assert.equal(manifest.name, 'dsh-ui-thai');
-  assert.equal(manifest.engines.dsh, '0.2.2-rc.3 || 0.3.0-rc.1 || 0.3.0-rc.2');
+  assert.equal(manifest.engines.dsh, '0.2.2-rc.3 || ^0.3.0-rc.1');
   assert.equal(manifest.exports['./client'], './client.js');
   assert(!manifest.files.some(file => /voice|bundle-client/.test(file)));
   assert.doesNotMatch(fs.readFileSync(root + '/cordis.patch.yml', 'utf8'), /voice|disabled:/);
